@@ -1,16 +1,15 @@
 # Expense Tracker JS
 
-This project is a simple JavaScript expense tracker built for the weekly assignment. It demonstrates how to store expense values, flag high spending, calculate a total using a loop, and compare the total against a monthly income to check the budget status.
+This project is a working expense tracker application built with JavaScript. It stores expenses as an array of objects, calculates the total, renders the data dynamically to the page, and allows new entries to be added through a real form event.
 
-## Completed in this assignment
+## What was completed
 
-- Created six expense variables for different categories
-- Used conditional statements to flag high spending
-- Stored expenses in an array and calculated the total with a loop
-- Compared the total against monthly income and logged the budget status
-- Added a basic HTML page that loads the JavaScript file
+- Converted the earlier separate variables into an array of expense objects
+- Created a function to calculate total expenses using array reduction and number rounding
+- Built a render function that clears and re-creates the table dynamically from the array
+- Added a working Add Expense form that updates the array and re-renders without reloading the page
 
 ## Files
 
-- `index.html` – basic page that loads the script
-- `script.js` – all JavaScript logic and console output
+- `index.html` – HTML structure for the form and expense table
+- `script.js` – JavaScript logic for storing, calculating, rendering, and updating expenses

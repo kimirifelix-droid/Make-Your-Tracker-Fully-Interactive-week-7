@@ -1,41 +1,65 @@
-// Expense categories and values
-const rent = 180;
-const food = 65;
-const transport = 40;
-const internet = 110;
-const entertainment = 75;
-const utilities = 95;
+const expenses = [
+  { name: "Rent", amount: 1200, category: "Housing" },
+  { name: "Groceries", amount: 240.5, category: "Food" },
+  { name: "Fuel", amount: 85.75, category: "Transport" },
+  { name: "Internet", amount: 65.99, category: "Utilities" },
+  { name: "Movie Night", amount: 32.5, category: "Entertainment" },
+  { name: "Electricity", amount: 90.2, category: "Utilities" },
+];
 
-// Store all values in an array
-const expenses = [rent, food, transport, internet, entertainment, utilities];
-const expenseLabels = ["Rent", "Food", "Transport", "Internet", "Entertainment", "Utilities"];
+function calculateTotalExpenses() {
+  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  return Number(Math.round(total * 100) / 100).toFixed(2);
+}
 
-// Part 2: Flag high spending
-for (let i = 0; i < expenses.length; i++) {
-  if (expenses[i] > 100) {
-    console.log(`${expenseLabels[i]}: High Spending`);
-  } else {
-    console.log(`${expenseLabels[i]}: Normal Spending`);
+function renderExpenses() {
+  const tableBody = document.getElementById("expense-table-body");
+  const totalExpensesDisplay = document.getElementById("total-expenses");
+
+  tableBody.innerHTML = "";
+
+  expenses.forEach((expense) => {
+    const row = document.createElement("tr");
+
+    row.innerHTML = `
+      <td>${expense.name}</td>
+      <td>$${Number(expense.amount).toFixed(2)}</td>
+      <td>${expense.category}</td>
+    `;
+
+    tableBody.appendChild(row);
+  });
+
+  totalExpensesDisplay.textContent = `$${calculateTotalExpenses()}`;
+}
+
+const expenseForm = document.getElementById("expense-form");
+
+expenseForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const nameInput = document.getElementById("expense-name");
+  const amountInput = document.getElementById("expense-amount");
+  const categoryInput = document.getElementById("expense-category");
+
+  const expenseName = nameInput.value.trim();
+  const expenseAmount = Number(amountInput.value);
+  const expenseCategory = categoryInput.value;
+
+  if (!expenseName || Number.isNaN(expenseAmount) || expenseAmount <= 0) {
+    alert("Please enter a valid expense name and amount.");
+    return;
   }
-}
 
-// Part 3: Calculate total expenses using a loop
-let totalExpenses = 0;
-for (const expense of expenses) {
-  totalExpenses += expense;
-}
+  expenses.push({
+    name: expenseName,
+    amount: expenseAmount,
+    category: expenseCategory,
+  });
 
-console.log(`Total Expenses: $${totalExpenses}`);
+  expenseForm.reset();
+  renderExpenses();
+  nameInput.focus();
+});
 
-// Part 4: Budget check
-const monthlyIncome = 800;
-let budgetStatus;
-
-if (monthlyIncome >= totalExpenses) {
-  budgetStatus = "Within Budget";
-} else {
-  budgetStatus = "Over Budget";
-}
-
-console.log(`Monthly Income: $${monthlyIncome}`);
-console.log(`Status: ${budgetStatus}`);
+renderExpenses();
